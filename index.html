@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sellsy — Buy. Sell. Vibe.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo" onclick="showPage('home')">sell<span>sy</span></a>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('explore')">Explore</a>
+      <a href="#" onclick="showPage('sellers')">Sellers</a>
+      <a href="#" onclick="showPage('pricing')">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="toggleCart()" id="cart-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+      <button class="btn-ghost" onclick="showPage('auth')">Log in</button>
+      <button class="btn-primary" onclick="showPage('sell')">Start Selling</button>
+    </div>
+    <button class="hamburger" onclick="toggleMobileMenu()" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#" onclick="showPage('explore');toggleMobileMenu()">Explore</a>
+    <a href="#" onclick="showPage('sellers');toggleMobileMenu()">Sellers</a>
+    <a href="#" onclick="showPage('pricing');toggleMobileMenu()">Pricing</a>
+    <a href="#" onclick="showPage('auth');toggleMobileMenu()">Log in</a>
+    <a href="#" class="mobile-cta" onclick="showPage('sell');toggleMobileMenu()">Start Selling</a>
+  </div>
+</nav>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <h3>Your Bag <span id="cart-items-count">0 items</span></h3>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <div class="cart-empty" id="cart-empty">
+      <div class="cart-empty-icon">🛍️</div>
+      <p>Your bag is empty</p>
+      <button class="btn-primary" onclick="showPage('explore');toggleCart()">Start Shopping</button>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cart-total-price">$0.00</span>
+    </div>
+    <button class="btn-primary full-width" onclick="showPage('checkout');toggleCart()">Checkout →</button>
+  </div>
+</div>
+
+<!-- PAGES CONTAINER -->
+<main id="app">
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="grid-overlay"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">✦ The next-gen marketplace</div>
+        <h1 class="hero-title">Buy. Sell.<br><span class="gradient-text">Vibe.</span></h1>
+        <p class="hero-sub">Discover unique products from independent creators worldwide. Or launch your own store in minutes.</p>
+        <div class="hero-actions">
+          <button class="btn-primary btn-xl" onclick="showPage('explore')">Explore Products →</button>
+          <button class="btn-outline btn-xl" onclick="showPage('sell')">Open Your Store</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">12K+</span><span class="stat-label">Active Sellers</span></div>
+          <div class="stat-div"></div>
+          <div class="stat"><span class="stat-num">340K+</span><span class="stat-label">Products Listed</span></div>
+          <div class="stat-div"></div>
+          <div class="stat"><span class="stat-num">$2M+</span><span class="stat-label">Paid Out</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="product-float-card card-1">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=120&h=120&fit=crop" alt="">
+          <div>
+            <p>Minimal Watch</p>
+            <strong>$189</strong>
+          </div>
+          <span class="float-badge">🔥 Hot</span>
+        </div>
+        <div class="product-float-card card-2">
+          <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=120&h=120&fit=crop" alt="">
+          <div>
+            <p>Glow Serum</p>
+            <strong>$64</strong>
+          </div>
+          <span class="float-badge">⭐ New</span>
+        </div>
+        <div class="product-float-card card-3">
+          <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=120&h=120&fit=crop" alt="">
+          <div>
+            <p>Air Force 1</p>
+            <strong>$120</strong>
+          </div>
+          <span class="float-badge">💎 Top</span>
+        </div>
+        <div class="hero-center-visual">
+          <div class="phone-mockup">
+            <div class="phone-screen">
+              <div class="phone-header">sellsy</div>
+              <div class="phone-product">
+                <div class="phone-img"></div>
+                <div class="phone-info">
+                  <div class="phone-line"></div>
+                  <div class="phone-line short"></div>
+                  <div class="phone-price">$89</div>
+                </div>
+              </div>
+              <div class="phone-product">
+                <div class="phone-img p2"></div>
+                <div class="phone-info">
+                  <div class="phone-line"></div>
+                  <div class="phone-line short"></div>
+                  <div class="phone-price">$245</div>
+                </div>
+              </div>
+              <div class="phone-cta-bar">Add to Bag 🛍️</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRENDING CATEGORIES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Shop by Vibe <span class="emoji">✨</span></h2>
+          <a href="#" onclick="showPage('explore')" class="see-all">See all →</a>
+        </div>
+        <div class="categories-scroll">
+          <div class="cat-pill active" onclick="filterCategory('all')">All</div>
+          <div class="cat-pill" onclick="filterCategory('fashion')">👗 Fashion</div>
+          <div class="cat-pill" onclick="filterCategory('tech')">💻 Tech</div>
+          <div class="cat-pill" onclick="filterCategory('beauty')">💄 Beauty</div>
+          <div class="cat-pill" onclick="filterCategory('home')">🏠 Home</div>
+          <div class="cat-pill" onclick="filterCategory('art')">🎨 Art</div>
+          <div class="cat-pill" onclick="filterCategory('food')">🍜 Food</div>
+          <div class="cat-pill" onclick="filterCategory('sports')">🏃 Sports</div>
+          <div class="cat-pill" onclick="filterCategory('music')">🎵 Music</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Trending Now 🔥</h2>
+          <a href="#" onclick="showPage('explore')" class="see-all">See all →</a>
+        </div>
+        <div class="products-grid" id="home-products"></div>
+      </div>
+    </section>
+
+    <!-- FEATURED STORES -->
+    <section class="section dark-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Top Stores <span class="emoji">💎</span></h2>
+          <a href="#" onclick="showPage('sellers')" class="see-all">All stores →</a>
+        </div>
+        <div class="stores-grid" id="home-stores"></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section how-section">
+      <div class="container">
+        <div class="section-center-head">
+          <span class="label-tag">Simple Process</span>
+          <h2>How Sellsy Works</h2>
+          <p>From zero to store in minutes. No tech skills needed.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon">🚀</div>
+            <h3>Create Your Store</h3>
+            <p>Sign up, pick a plan, and customize your storefront with your brand colors, logo, and vibe.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon">📦</div>
+            <h3>List Products</h3>
+            <p>Add photos, descriptions, prices, and variants. Our AI helps you write killer listings.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon">💰</div>
+            <h3>Get Paid</h3>
+            <p>Customers buy, you get paid directly to your bank. Payouts every 24 hours.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">04</div>
+            <div class="step-icon">📈</div>
+            <h3>Grow & Scale</h3>
+            <p>Use our analytics, promoted listings, and marketing tools to scale your revenue.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELL CTA BANNER -->
+    <section class="cta-banner">
+      <div class="cta-content">
+        <div class="cta-badge">🌟 Join 12,000+ sellers</div>
+        <h2>Ready to turn your passion into profit?</h2>
+        <p>Start free, upgrade when you grow. No hidden fees, no BS.</p>
+        <button class="btn-primary btn-xl" onclick="showPage('sell')">Open Your Store Free →</button>
+      </div>
+      <div class="cta-blob"></div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-center-head">
+          <h2>What Sellers Say 💬</h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"I made my first $10K on Sellsy in 3 months. The platform is insane — easy to use and looks so clean."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:#FF6B6B">JK</div>
+              <div><strong>Jess Kim</strong><span>Fashion Reseller, LA</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card featured-testimonial">
+            <div class="stars">★★★★★</div>
+            <p>"The storefront customization is next level. My shop looks better than Shopify stores that cost 10x more."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:#4ECDC4">MR</div>
+              <div><strong>Marcus R.</strong><span>Vintage Tech, NYC</span></div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Finally a marketplace that actually feels like it was made for my generation. Love the vibes fr."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar" style="background:#9B59B6">AN</div>
+              <div><strong>Aisha N.</strong><span>Art Prints, Chicago</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- EXPLORE PAGE -->
+  <div class="page" id="page-explore">
+    <div class="explore-header">
+      <div class="container">
+        <h1>Explore Products</h1>
+        <div class="search-bar-wrap">
+          <div class="search-bar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" placeholder="Search products, stores, vibes..." id="search-input" oninput="handleSearch(this.value)">
+          </div>
+          <button class="filter-btn" onclick="toggleFilters()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+            Filters
+          </button>
+        </div>
+        <div class="categories-scroll">
+          <div class="cat-pill active" onclick="filterExplore('all',this)">All</div>
+          <div class="cat-pill" onclick="filterExplore('fashion',this)">👗 Fashion</div>
+          <div class="cat-pill" onclick="filterExplore('tech',this)">💻 Tech</div>
+          <div class="cat-pill" onclick="filterExplore('beauty',this)">💄 Beauty</div>
+          <div class="cat-pill" onclick="filterExplore('home',this)">🏠 Home</div>
+          <div class="cat-pill" onclick="filterExplore('art',this)">🎨 Art</div>
+          <div class="cat-pill" onclick="filterExplore('food',this)">🍜 Food</div>
+          <div class="cat-pill" onclick="filterExplore('sports',this)">🏃 Sports</div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="explore-layout">
+        <aside class="filters-panel" id="filters-panel">
+          <div class="filter-group">
+            <h4>Price Range</h4>
+            <div class="price-inputs">
+              <input type="number" placeholder="Min" id="price-min" oninput="applyFilters()">
+              <span>—</span>
+              <input type="number" placeholder="Max" id="price-max" oninput="applyFilters()">
+            </div>
+          </div>
+          <div class="filter-group">
+            <h4>Sort By</h4>
+            <select id="sort-select" onchange="applyFilters()">
+              <option value="trending">Trending</option>
+              <option value="newest">Newest</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <h4>Rating</h4>
+            <div class="rating-filter">
+              <label><input type="radio" name="rating" value="0" checked onchange="applyFilters()"> All ratings</label>
+              <label><input type="radio" name="rating" value="4" onchange="applyFilters()"> 4★ & above</label>
+              <label><input type="radio" name="rating" value="4.5" onchange="applyFilters()"> 4.5★ & above</label>
+            </div>
+          </div>
+          <button class="btn-ghost full-width" onclick="clearFilters()">Clear All Filters</button>
+        </aside>
+        <div class="products-main">
+          <div class="results-bar">
+            <span id="results-count">Showing all products</span>
+            <div class="view-toggle">
+              <button class="view-btn active" onclick="setView('grid',this)">⊞</button>
+              <button class="view-btn" onclick="setView('list',this)">☰</button>
+            </div>
+          </div>
+          <div class="products-grid" id="explore-products"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELLERS PAGE -->
+  <div class="page" id="page-sellers">
+    <div class="explore-header">
+      <div class="container">
+        <h1>Discover Stores</h1>
+        <p style="color:var(--text-muted);margin-top:8px">Find your favorite creators and brands</p>
+      </div>
+    </div>
+    <div class="container">
+      <div class="stores-big-grid" id="all-stores"></div>
+    </div>
+  </div>
+
+  <!-- STORE PAGE -->
+  <div class="page" id="page-store">
+    <div class="store-banner" id="store-banner"></div>
+    <div class="store-profile-wrap">
+      <div class="container">
+        <div class="store-profile">
+          <div class="store-avatar-wrap">
+            <div class="store-avatar" id="store-avatar-display"></div>
+            <div class="store-verified">✓</div>
+          </div>
+          <div class="store-info-main">
+            <h1 id="store-name-display"></h1>
+            <p id="store-desc-display"></p>
+            <div class="store-meta-tags" id="store-tags-display"></div>
+          </div>
+          <div class="store-actions">
+            <button class="btn-outline" id="store-follow-btn" onclick="toggleFollow(this)">+ Follow</button>
+            <div class="store-stats-mini">
+              <div><strong id="store-followers-display">0</strong><span>Followers</span></div>
+              <div><strong id="store-products-display">0</strong><span>Products</span></div>
+              <div><strong id="store-rating-display">0</strong><span>Rating</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="products-grid" id="store-products-list"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCT PAGE -->
+  <div class="page" id="page-product">
+    <div class="container">
+      <div class="product-detail-layout">
+        <div class="product-images">
+          <div class="product-main-image" id="product-main-img"></div>
+          <div class="product-thumbnails" id="product-thumbs"></div>
+        </div>
+        <div class="product-info-panel">
+          <div class="product-badges" id="product-badges"></div>
+          <h1 id="product-detail-name"></h1>
+          <div class="product-rating-row" id="product-rating-row"></div>
+          <div class="product-price-row">
+            <span class="product-price-big" id="product-detail-price"></span>
+            <span class="product-price-original" id="product-original-price"></span>
+          </div>
+          <p class="product-description" id="product-detail-desc"></p>
+          <div class="product-options" id="product-options"></div>
+          <div class="product-quantity">
+            <span>Quantity</span>
+            <div class="qty-control">
+              <button onclick="changeQty(-1)">−</button>
+              <span id="qty-display">1</span>
+              <button onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+          <div class="product-actions-main">
+            <button class="btn-primary btn-xl full-width" onclick="addCurrentToCart()">Add to Bag 🛍️</button>
+            <button class="btn-outline btn-xl full-width" onclick="showPage('checkout')">Buy Now →</button>
+          </div>
+          <div class="product-seller-card" id="product-seller-card"></div>
+          <div class="product-guarantees">
+            <div class="guarantee">🔒 Secure payment</div>
+            <div class="guarantee">↩️ Easy returns</div>
+            <div class="guarantee">🚚 Fast shipping</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING PAGE -->
+  <div class="page" id="page-pricing">
+    <div class="pricing-header">
+      <div class="container">
+        <span class="label-tag">Simple Pricing</span>
+        <h1>Pick Your Plan</h1>
+        <p>Start free. Scale when you're ready. No hidden fees ever.</p>
+        <div class="billing-toggle">
+          <span>Monthly</span>
+          <button class="toggle-switch" id="billing-toggle" onclick="toggleBilling()">
+            <span class="toggle-knob"></span>
+          </button>
+          <span>Yearly <span class="save-tag">Save 25%</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="plan-icon">🌱</div>
+          <h3>Starter</h3>
+          <p>Perfect for side hustlers just getting started</p>
+          <div class="plan-price"><span class="price-num" data-monthly="0" data-yearly="0">$0</span><span>/mo</span></div>
+          <ul class="plan-features">
+            <li>✓ Up to 10 products</li>
+            <li>✓ Basic storefront</li>
+            <li>✓ 5% transaction fee</li>
+            <li>✓ Community support</li>
+            <li class="inactive">✗ Custom domain</li>
+            <li class="inactive">✗ Analytics</li>
+            <li class="inactive">✗ Featured listings</li>
+          </ul>
+          <button class="btn-outline full-width" onclick="showPage('auth')">Get Started Free</button>
+        </div>
+        <div class="pricing-card popular">
+          <div class="popular-badge">🔥 Most Popular</div>
+          <div class="plan-icon">⚡</div>
+          <h3>Pro</h3>
+          <p>For serious sellers ready to scale</p>
+          <div class="plan-price"><span class="price-num" data-monthly="29" data-yearly="22">$29</span><span>/mo</span></div>
+          <ul class="plan-features">
+            <li>✓ Unlimited products</li>
+            <li>✓ Full storefront customization</li>
+            <li>✓ 2% transaction fee</li>
+            <li>✓ Advanced analytics</li>
+            <li>✓ Custom domain</li>
+            <li>✓ 5 featured listings/mo</li>
+            <li>✓ Priority support</li>
+          </ul>
+          <button class="btn-primary full-width" onclick="showPage('auth')">Start Pro Trial →</button>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-icon">🏆</div>
+          <h3>Empire</h3>
+          <p>For brands doing serious volume</p>
+          <div class="plan-price"><span class="price-num" data-monthly="89" data-yearly="67">$89</span><span>/mo</span></div>
+          <ul class="plan-features">
+            <li>✓ Everything in Pro</li>
+            <li>✓ 0% transaction fee</li>
+            <li>✓ Multi-store management</li>
+            <li>✓ API access</li>
+            <li>✓ Unlimited featured listings</li>
+            <li>✓ Dedicated account manager</li>
+            <li>✓ White-label option</li>
+          </ul>
+          <button class="btn-outline full-width" onclick="showPage('auth')">Go Empire</button>
+        </div>
+      </div>
+
+      <!-- ADD-ONS -->
+      <div class="addons-section">
+        <h2>Power-Ups ⚡</h2>
+        <p>Boost any plan with optional add-ons</p>
+        <div class="addons-grid">
+          <div class="addon-card">
+            <span class="addon-icon">📢</span>
+            <div>
+              <strong>Featured Listing</strong>
+              <p>Boost a product to the top of search results</p>
+            </div>
+            <span class="addon-price">$4.99/week</span>
+          </div>
+          <div class="addon-card">
+            <span class="addon-icon">🎨</span>
+            <div>
+              <strong>Premium Theme Pack</strong>
+              <p>Access 50+ exclusive storefront themes</p>
+            </div>
+            <span class="addon-price">$19 one-time</span>
+          </div>
+          <div class="addon-card">
+            <span class="addon-icon">📊</span>
+            <div>
+              <strong>Pro Analytics</strong>
+              <p>Deep insights, heatmaps, and conversion tracking</p>
+            </div>
+            <span class="addon-price">$9.99/mo</span>
+          </div>
+          <div class="addon-card">
+            <span class="addon-icon">🤖</span>
+            <div>
+              <strong>AI Listing Writer</strong>
+              <p>Auto-generate compelling product descriptions</p>
+            </div>
+            <span class="addon-price">$14.99/mo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH PAGE -->
+  <div class="page" id="page-auth">
+    <div class="auth-layout">
+      <div class="auth-visual">
+        <div class="auth-blob"></div>
+        <div class="auth-card-preview">
+          <div class="auth-logo-big">sellsy</div>
+          <p>Join the next-gen marketplace</p>
+          <div class="auth-stats-mini">
+            <div>12K+ Sellers</div>
+            <div>340K+ Products</div>
+            <div>$2M+ Paid Out</div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchAuthTab('login',this)">Log In</button>
+          <button class="auth-tab" onclick="switchAuthTab('signup',this)">Sign Up</button>
+        </div>
+        <div id="auth-login-form">
+          <h2>Welcome back 👋</h2>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@email.com" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="••••••••" class="form-input">
+          </div>
+          <button class="btn-primary full-width btn-xl" onclick="fakeLogin()">Log In →</button>
+          <div class="auth-divider"><span>or</span></div>
+          <button class="btn-social" onclick="fakeLogin()">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Continue with Google
+          </button>
+        </div>
+        <div id="auth-signup-form" style="display:none">
+          <h2>Create account ✨</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Jane" class="form-input">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Doe" class="form-input">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@email.com" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" placeholder="••••••••" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>I want to...</label>
+            <select class="form-input">
+              <option>Shop only</option>
+              <option>Sell on Sellsy</option>
+              <option>Both</option>
+            </select>
+          </div>
+          <button class="btn-primary full-width btn-xl" onclick="fakeLogin()">Create Account →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELL / DASHBOARD PAGE -->
+  <div class="page" id="page-sell">
+    <div class="dashboard-layout">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-logo">sellsy</div>
+        <nav class="sidebar-nav">
+          <a href="#" class="sidebar-link active" onclick="switchDash('overview',this)">📊 Overview</a>
+          <a href="#" class="sidebar-link" onclick="switchDash('products',this)">📦 My Products</a>
+          <a href="#" class="sidebar-link" onclick="switchDash('orders',this)">🛒 Orders</a>
+          <a href="#" class="sidebar-link" onclick="switchDash('store',this)">🎨 My Store</a>
+          <a href="#" class="sidebar-link" onclick="switchDash('promote',this)">📢 Promote</a>
+          <a href="#" class="sidebar-link" onclick="switchDash('analytics',this)">📈 Analytics</a>
+          <a href="#" class="sidebar-link" onclick="showPage('pricing')">⚡ Upgrade</a>
+        </nav>
+        <div class="sidebar-plan-badge">
+          <span>🌱 Starter Plan</span>
+          <a href="#" onclick="showPage('pricing')">Upgrade →</a>
+        </div>
+      </aside>
+      <div class="dashboard-main">
+
+        <!-- OVERVIEW -->
+        <div class="dash-panel active" id="dash-overview">
+          <div class="dash-header">
+            <h2>Good morning, seller 👋</h2>
+            <button class="btn-primary" onclick="switchDash('products'); document.getElementById('add-product-modal').style.display='flex'">+ New Listing</button>
+          </div>
+          <div class="stats-cards">
+            <div class="stat-card">
+              <div class="stat-card-icon" style="background:#FF6B6B22;color:#FF6B6B">💰</div>
+              <div>
+                <div class="stat-card-num">$3,240</div>
+                <div class="stat-card-label">Revenue this month</div>
+              </div>
+              <div class="stat-card-change positive">+24%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon" style="background:#4ECDC422;color:#4ECDC4">📦</div>
+              <div>
+                <div class="stat-card-num">48</div>
+                <div class="stat-card-label">Orders this month</div>
+              </div>
+              <div class="stat-card-change positive">+12%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon" style="background:#9B59B622;color:#9B59B6">👁️</div>
+              <div>
+                <div class="stat-card-num">12.4K</div>
+                <div class="stat-card-label">Store views</div>
+              </div>
+              <div class="stat-card-change positive">+38%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon" style="background:#F39C1222;color:#F39C12">⭐</div>
+              <div>
+                <div class="stat-card-num">4.8</div>
+                <div class="stat-card-label">Avg rating</div>
+              </div>
+              <div class="stat-card-change neutral">—</div>
+            </div>
+          </div>
+          <div class="dash-two-col">
+            <div class="dash-card">
+              <h3>Recent Orders</h3>
+              <div class="recent-orders" id="recent-orders-list"></div>
+            </div>
+            <div class="dash-card">
+              <h3>Quick Actions</h3>
+              <div class="quick-actions">
+                <button class="quick-action" onclick="openAddProduct()">
+                  <span>➕</span> Add New Product
+                </button>
+                <button class="quick-action" onclick="switchDash('store',document.querySelector('.sidebar-link'))">
+                  <span>🎨</span> Edit Storefront
+                </button>
+                <button class="quick-action" onclick="showPage('pricing')">
+                  <span>⚡</span> Upgrade Plan
+                </button>
+                <button class="quick-action" onclick="switchDash('promote',document.querySelector('.sidebar-link'))">
+                  <span>📢</span> Boost Listing
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCTS PANEL -->
+        <div class="dash-panel" id="dash-products">
+          <div class="dash-header">
+            <h2>My Products</h2>
+            <button class="btn-primary" onclick="openAddProduct()">+ New Listing</button>
+          </div>
+          <div class="my-products-list" id="my-products-list"></div>
+        </div>
+
+        <!-- ORDERS PANEL -->
+        <div class="dash-panel" id="dash-orders">
+          <div class="dash-header">
+            <h2>Orders</h2>
+          </div>
+          <div class="orders-table-wrap">
+            <table class="orders-table">
+              <thead><tr><th>Order</th><th>Product</th><th>Customer</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+              <tbody id="orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- STORE CUSTOMIZER -->
+        <div class="dash-panel" id="dash-store">
+          <div class="dash-header">
+            <h2>Storefront Builder 🎨</h2>
+            <button class="btn-primary" onclick="previewStore()">Preview Store →</button>
+          </div>
+          <div class="store-builder">
+            <div class="builder-section">
+              <h3>Brand Identity</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Store Name</label>
+                  <input type="text" class="form-input" value="My Awesome Store" id="sb-name">
+                </div>
+                <div class="form-group">
+                  <label>Store Handle</label>
+                  <input type="text" class="form-input" value="@mystore" id="sb-handle">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Bio / Description</label>
+                <textarea class="form-input" rows="3" id="sb-bio">Fresh drops. Good vibes. Shipped fast.</textarea>
+              </div>
+            </div>
+            <div class="builder-section">
+              <h3>Colors & Theme</h3>
+              <div class="color-pickers">
+                <div class="color-picker-group">
+                  <label>Primary Color</label>
+                  <input type="color" value="#FF6B6B" id="sb-primary" class="color-input">
+                </div>
+                <div class="color-picker-group">
+                  <label>Accent Color</label>
+                  <input type="color" value="#4ECDC4" id="sb-accent" class="color-input">
+                </div>
+                <div class="color-picker-group">
+                  <label>Background</label>
+                  <input type="color" value="#0A0A0F" id="sb-bg" class="color-input">
+                </div>
+              </div>
+              <div class="theme-presets">
+                <div class="theme-preset" style="background:linear-gradient(135deg,#FF6B6B,#4ECDC4)" onclick="applyTheme('#FF6B6B','#4ECDC4','#0A0A0F')"></div>
+                <div class="theme-preset" style="background:linear-gradient(135deg,#667eea,#764ba2)" onclick="applyTheme('#667eea','#764ba2','#0A0A0F')"></div>
+                <div class="theme-preset" style="background:linear-gradient(135deg,#f7971e,#ffd200)" onclick="applyTheme('#f7971e','#ffd200','#1a1a2e')"></div>
+                <div class="theme-preset" style="background:linear-gradient(135deg,#11998e,#38ef7d)" onclick="applyTheme('#11998e','#38ef7d','#0A0A0F')"></div>
+                <div class="theme-preset" style="background:linear-gradient(135deg,#fc5c7d,#6a3093)" onclick="applyTheme('#fc5c7d','#6a3093','#0d0d0d')"></div>
+              </div>
+            </div>
+            <div class="builder-section">
+              <h3>Banner Image</h3>
+              <div class="banner-options">
+                <div class="banner-opt selected" onclick="selectBanner(this,'gradient')" style="background:linear-gradient(135deg,#FF6B6B,#4ECDC4)">Gradient</div>
+                <div class="banner-opt" onclick="selectBanner(this,'dark')" style="background:linear-gradient(135deg,#0A0A0F,#1a1a2e)">Dark</div>
+                <div class="banner-opt" onclick="selectBanner(this,'neon')" style="background:linear-gradient(135deg,#001eff,#ff0099)">Neon</div>
+                <div class="banner-opt" onclick="selectBanner(this,'earth')" style="background:linear-gradient(135deg,#c6a96d,#8b4513)">Earth</div>
+              </div>
+            </div>
+            <div class="builder-section">
+              <h3>Layout Style</h3>
+              <div class="layout-options">
+                <div class="layout-opt selected" onclick="selectLayout(this,'grid')">⊞ Grid</div>
+                <div class="layout-opt" onclick="selectLayout(this,'list')">☰ List</div>
+                <div class="layout-opt" onclick="selectLayout(this,'masonry')">⊟ Masonry</div>
+              </div>
+            </div>
+            <button class="btn-primary btn-xl" onclick="saveStoreSettings()">Save Changes ✓</button>
+          </div>
+        </div>
+
+        <!-- PROMOTE PANEL -->
+        <div class="dash-panel" id="dash-promote">
+          <div class="dash-header">
+            <h2>Promote & Boost 📢</h2>
+          </div>
+          <div class="promote-options">
+            <div class="promote-card">
+              <div class="promote-badge">🔥 FEATURED</div>
+              <h3>Featured Listing</h3>
+              <p>Put your product at the top of search results and explore page for maximum visibility.</p>
+              <div class="promote-price">$4.99 / week per product</div>
+              <button class="btn-primary" onclick="showToast('Boost activated! 🚀')">Boost Now</button>
+            </div>
+            <div class="promote-card popular-promote">
+              <div class="promote-badge">⭐ BEST VALUE</div>
+              <h3>Store Spotlight</h3>
+              <p>Feature your entire store on the homepage for a week. Get 10x more visitors.</p>
+              <div class="promote-price">$19.99 / week</div>
+              <button class="btn-primary" onclick="showToast('Store spotlight activated! ⭐')">Get Spotlight</button>
+            </div>
+            <div class="promote-card">
+              <div class="promote-badge">📧 OUTREACH</div>
+              <h3>Newsletter Feature</h3>
+              <p>Get your product featured in our weekly newsletter to 50K+ active buyers.</p>
+              <div class="promote-price">$29.99 / issue</div>
+              <button class="btn-primary" onclick="showToast('Newsletter spot reserved! 📧')">Reserve Spot</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANALYTICS PANEL -->
+        <div class="dash-panel" id="dash-analytics">
+          <div class="dash-header">
+            <h2>Analytics 📈</h2>
+          </div>
+          <div class="analytics-grid">
+            <div class="analytics-card full-w">
+              <h3>Revenue (Last 30 Days)</h3>
+              <div class="chart-wrap">
+                <canvas id="revenue-chart"></canvas>
+              </div>
+            </div>
+            <div class="analytics-card">
+              <h3>Top Products</h3>
+              <div class="top-products-list" id="top-products-analytics"></div>
+            </div>
+            <div class="analytics-card">
+              <h3>Traffic Sources</h3>
+              <div class="traffic-list">
+                <div class="traffic-row"><span>Direct</span><div class="traffic-bar"><div style="width:60%;background:var(--accent)"></div></div><span>60%</span></div>
+                <div class="traffic-row"><span>Search</span><div class="traffic-bar"><div style="width:25%;background:var(--primary)"></div></div><span>25%</span></div>
+                <div class="traffic-row"><span>Social</span><div class="traffic-bar"><div style="width:10%;background:#9B59B6"></div></div><span>10%</span></div>
+                <div class="traffic-row"><span>Other</span><div class="traffic-bar"><div style="width:5%;background:#F39C12"></div></div><span>5%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT PAGE -->
+  <div class="page" id="page-checkout">
+    <div class="container">
+      <div class="checkout-layout">
+        <div class="checkout-form">
+          <h2>Checkout</h2>
+          <div class="checkout-section">
+            <h3>📦 Shipping Info</h3>
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" class="form-input" placeholder="Jane"></div>
+              <div class="form-group"><label>Last Name</label><input type="text" class="form-input" placeholder="Doe"></div>
+            </div>
+            <div class="form-group"><label>Address</label><input type="text" class="form-input" placeholder="123 Main St"></div>
+            <div class="form-row">
+              <div class="form-group"><label>City</label><input type="text" class="form-input" placeholder="New York"></div>
+              <div class="form-group"><label>ZIP</label><input type="text" class="form-input" placeholder="10001"></div>
+            </div>
+          </div>
+          <div class="checkout-section">
+            <h3>💳 Payment</h3>
+            <div class="form-group"><label>Card Number</label><input type="text" class="form-input" placeholder="4242 4242 4242 4242"></div>
+            <div class="form-row">
+              <div class="form-group"><label>Expiry</label><input type="text" class="form-input" placeholder="MM/YY"></div>
+              <div class="form-group"><label>CVV</label><input type="text" class="form-input" placeholder="123"></div>
+            </div>
+            <div class="payment-methods">
+              <div class="pay-method active">💳 Card</div>
+              <div class="pay-method" onclick="this.parentElement.querySelectorAll('.pay-method').forEach(e=>e.classList.remove('active'));this.classList.add('active')">🍎 Apple Pay</div>
+              <div class="pay-method" onclick="this.parentElement.querySelectorAll('.pay-method').forEach(e=>e.classList.remove('active'));this.classList.add('active')">G Pay</div>
+            </div>
+          </div>
+          <button class="btn-primary btn-xl full-width" onclick="completeOrder()">Complete Order 🎉</button>
+        </div>
+        <div class="checkout-summary">
+          <h3>Order Summary</h3>
+          <div id="checkout-items"></div>
+          <div class="checkout-totals">
+            <div class="total-row"><span>Subtotal</span><span id="checkout-sub">$0.00</span></div>
+            <div class="total-row"><span>Shipping</span><span>$4.99</span></div>
+            <div class="total-row total-final"><span>Total</span><span id="checkout-total">$4.99</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-overlay" id="add-product-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Add New Product ✨</h3>
+      <button onclick="closeAddProduct()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label>Product Name</label><input type="text" class="form-input" id="np-name" placeholder="e.g. Vintage Leather Jacket"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Price ($)</label><input type="number" class="form-input" id="np-price" placeholder="49.99"></div>
+        <div class="form-group"><label>Category</label>
+          <select class="form-input" id="np-cat">
+            <option>Fashion</option><option>Tech</option><option>Beauty</option><option>Home</option><option>Art</option><option>Food</option><option>Sports</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label>Description</label><textarea class="form-input" id="np-desc" rows="3" placeholder="What makes this product special?"></textarea></div>
+      <div class="form-group"><label>Stock Quantity</label><input type="number" class="form-input" id="np-stock" placeholder="100"></div>
+      <div class="image-upload-zone" onclick="showToast('Image upload coming soon!')">
+        <span>📷</span>
+        <p>Drop images here or click to upload</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeAddProduct()">Cancel</button>
+      <button class="btn-primary" onclick="addNewProduct()">Publish Listing →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS MODAL -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal success-modal">
+    <div class="success-icon">🎉</div>
+    <h2>Order Placed!</h2>
+    <p>Your order has been confirmed. You'll get a tracking link shortly.</p>
+    <div class="order-num">Order #SLY-<span id="order-number"></span></div>
+    <button class="btn-primary full-width" onclick="document.getElementById('success-modal').style.display='none';showPage('home')">Continue Shopping →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">sell<span>sy</span></div>
+        <p>The next-gen marketplace where creators and buyers connect. Buy anything, sell everything.</p>
+        <div class="social-links">
+          <a href="#">𝕏</a>
+          <a href="#">📸</a>
+          <a href="#">🎵</a>
+          <a href="#">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#" onclick="showPage('explore')">Explore</a>
+        <a href="#" onclick="showPage('sellers')">Stores</a>
+        <a href="#" onclick="showPage('pricing')">Pricing</a>
+        <a href="#" onclick="showPage('sell')">Sell on Sellsy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Seller Guide</a>
+        <a href="#">Buyer Protection</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Sellsy. All rights reserved.</span>
+      <span>Made with ❤️ for creators</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
